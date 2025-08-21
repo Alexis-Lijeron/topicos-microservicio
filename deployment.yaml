@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mi-microservicio
+  labels:
+    app: mi-microservicio
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: mi-microservicio
+  template:
+    metadata:
+      labels:
+        app: mi-microservicio
+    spec:
+      containers:
+      - name: mi-microservicio
+        image: mi-microservicio:v1.0
+        ports:
+        - containerPort: 3000
+        env:
+        - name: PORT
+          value: "3000"
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "128Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5

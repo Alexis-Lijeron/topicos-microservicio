@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mi-microservicio-service
+  labels:
+    app: mi-microservicio
+spec:
+  selector:
+    app: mi-microservicio
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: LoadBalancer
